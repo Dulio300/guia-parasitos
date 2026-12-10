@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de Parasitología Médica · CDC DPDx &amp; Clínica</title>
+  <meta name="description" content="Plataforma web interactiva de Parasitología Médica: 19 especies, morfología comparada, micrografías reales de CDC DPDx, ciclos de vida, técnicas de laboratorio y simulador de examen." />
+
+  <!-- Tipografía editorial serif + sans + mono (con fallbacks de sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="mode-slides">
+  <!-- =========================================================
+       BARRA SUPERIOR UNIFICADA
+       ========================================================= -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <!-- Izquierda: Insignia PM + Título y subtítulo -->
+      <button type="button" class="brand" id="btnBrandHome" aria-label="Volver a la Portada">
+        <span class="brand-badge" aria-hidden="true">PM</span>
+        <span class="brand-text">
+          <span class="brand-title">Guía de Parasitología Médica</span>
+          <span class="brand-subtitle">19 ESPECIES · CDC DPDX &amp; CLÍNICA</span>
+        </span>
+      </button>
+
+      <!-- Centro: Switch Diapositivas | Guía Completa + Pestañas rápidas -->
+      <nav class="topbar-center" aria-label="Navegación principal">
+        <div class="mode-switch" role="tablist" aria-label="Modo de visualización">
+          <button type="button" class="mode-btn is-active" id="btnModeSlides" role="tab" aria-selected="true" data-mode="slides">
+            Diapositivas
+          </button>
+          <button type="button" class="mode-btn" id="btnModeGuide" role="tab" aria-selected="false" data-mode="guide">
+            Guía Completa
+          </button>
+        </div>
+
+        <div class="quick-tabs" id="quickTabs" role="navigation" aria-label="Secciones principales">
+          <button type="button" class="quick-tab is-active" data-section="portada">Portada</button>
+          <button type="button" class="quick-tab" data-section="generalidades">01 Generalidades</button>
+          <button type="button" class="quick-tab" data-section="teoria">02 Teoría</button>
+          <button type="button" class="quick-tab" data-section="laboratorio">03 Laboratorio</button>
+          <button type="button" class="quick-tab" data-section="tecnicas">04 Técnicas Dx</button>
+          <button type="button" class="quick-tab" data-section="simulador">05 Simulador</button>
+        </div>
+      </nav>
+
+      <!-- Derecha: Tabla Maestra, Glosario, ≡ Índice -->
+      <div class="topbar-actions">
+        <button type="button" class="action-pill action-pill--emerald" id="btnMasterTable">
+          Tabla Maestra
+        </button>
+        <button type="button" class="action-pill action-pill--cobalt" id="btnGlossary">
+          Glosario <span id="glossaryCountBadge" class="pill-count"></span>
+        </button>
+        <button type="button" class="action-pill action-pill--ink" id="btnOpenIndex" aria-controls="indexDrawer" aria-expanded="false">
+          <span aria-hidden="true">≡</span> Índice
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       LIENZO PRINCIPAL (DIAPOSITIVAS / GUÍA COMPLETA)
+       ========================================================= -->
+  <main class="app-main" id="appMain" role="main">
+    <!-- Modo Diapositivas -->
+    <section class="slide-stage" id="slideStage" aria-live="polite">
+      <div class="slide-canvas" id="slideCanvas">
+        <!-- Renderizado dinámicamente por js/renderers.js -->
+      </div>
+    </section>
+
+    <!-- Modo Guía Completa (flujo vertical continuo) -->
+    <section class="guide-stage" id="guideStage" hidden aria-label="Vista de Guía Completa">
+      <div class="guide-container" id="guideContainer">
+        <!-- Renderizado dinámicamente por js/renderers.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       BARRA FLOTANTE INFERIOR (MODO DIAPOSITIVAS)
+       ========================================================= -->
+  <footer class="bottom-bar-wrap" id="bottomBarWrap" role="contentinfo">
+    <div class="bottom-bar">
+      <button type="button" class="nav-pill" id="btnPrevSlide" aria-label="Diapositiva anterior">
+        ← Anterior
+      </button>
+      <div class="slide-indicator" id="slideIndicator">
+        <span class="slide-counter" id="slideCounter">01 / 01</span>
+        <span class="slide-dot" aria-hidden="true">·</span>
+        <span class="slide-label" id="slideLabel">Portada</span>
+      </div>
+      <button type="button" class="nav-pill" id="btnNextSlide" aria-label="Diapositiva siguiente">
+        Siguiente →
+      </button>
+      <button type="button" class="nav-pill nav-pill--fs" id="btnFullscreen" aria-label="Alternar pantalla completa">
+        <span class="fs-icon" aria-hidden="true">⛶</span>
+        <span class="fs-text">Pantalla completa</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CAJÓN LATERAL: ≡ ÍNDICE
+       ========================================================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="index-drawer" id="indexDrawer" aria-label="Índice general de la guía" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-kicker">NAVEGACIÓN ESTRUCTURADA</p>
+        <h2 class="drawer-title">Índice de Contenidos</h2>
+      </div>
+      <button type="button" class="icon-close" id="btnCloseIndex" aria-label="Cerrar índice">✕</button>
+    </div>
+
+    <div class="drawer-search-wrap">
+      <input type="search" id="indexSearchInput" class="search-input" placeholder="Filtrar sección, grupo o técnica..." aria-label="Filtrar índice" />
+    </div>
+
+    <div class="drawer-body" id="indexDrawerBody">
+      <!-- Poblado dinámicamente con Protozoarios [11], Nematodos [2], Cestodos [2], Trematodos [2] y 9 temas + 2 síntesis -->
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MODAL: TABLA MAESTRA
+       ========================================================= -->
+  <div class="modal-backdrop" id="masterTableModal" hidden role="dialog" aria-modal="true" aria-labelledby="masterTableTitle">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header modal-header--emerald">
+        <div>
+          <p class="modal-kicker">MATRIZ COMPARATIVA INTEGRAL · 19 ESPECIES</p>
+          <h2 class="modal-title" id="masterTableTitle">Tabla Maestra de Parasitología Médica</h2>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="masterTableModal" aria-label="Cerrar tabla maestra">✕</button>
+      </div>
+      <div class="modal-toolbar">
+        <div class="filter-chips" id="masterTableFilters">
+          <button type="button" class="filter-chip is-active" data-group="all">Todas (19 spp)</button>
+          <button type="button" class="filter-chip" data-group="protozoarios">Protozoarios (13)</button>
+          <button type="button" class="filter-chip" data-group="nematodos">Nematodos (2)</button>
+          <button type="button" class="filter-chip" data-group="cestodos">Cestodos (2)</button>
+          <button type="button" class="filter-chip" data-group="trematodos">Trematodos (2)</button>
+        </div>
+        <input type="search" id="masterTableSearch" class="search-input search-input--compact" placeholder="Buscar agente, estadio o fármaco..." aria-label="Buscar en tabla maestra" />
+      </div>
+      <div class="modal-body" id="masterTableBody">
+        <!-- Poblado dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: GLOSARIO
+       ========================================================= -->
+  <div class="modal-backdrop" id="glossaryModal" hidden role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle">
+    <div class="modal-card">
+      <div class="modal-header modal-header--cobalt">
+        <div>
+          <p class="modal-kicker">TERMINOLOGÍA CIENTÍFICA &amp; REFERENCIAS APA 7</p>
+          <h2 class="modal-title" id="glossaryModalTitle">Glosario Interactivo</h2>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="glossaryModal" aria-label="Cerrar glosario">✕</button>
+      </div>
+      <div class="modal-toolbar">
+        <input type="search" id="glossarySearch" class="search-input" placeholder="Buscar término (ej. trofozoíto, quiste, estadio infectante)..." aria-label="Buscar en glosario" />
+      </div>
+      <div class="modal-body" id="glossaryModalBody">
+        <!-- Poblado dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: LIGHTBOX / ZOOM DE MICROGRAFÍAS Y ESQUEMAS CDC
+       ========================================================= -->
+  <div class="modal-backdrop modal-backdrop--lightbox" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-card">
+      <div class="lightbox-header">
+        <div>
+          <p class="modal-kicker" id="lightboxKicker">MICROGRAFÍA CDC DPDX · ZOOM</p>
+          <h2 class="lightbox-title" id="lightboxTitle"></h2>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="lightboxModal" aria-label="Cerrar ampliación">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-footer">
+        <p class="lightbox-desc" id="lightboxDesc"></p>
+        <span class="lightbox-meta" id="lightboxMeta"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       POPOVER INTERACTIVO (TÉRMINOS Y CITAS [1])
+       ========================================================= -->
+  <div class="popover" id="interactivePopover" hidden role="tooltip">
+    <div class="popover-header">
+      <span class="popover-tag" id="popoverTag">TÉRMINO</span>
+      <button type="button" class="popover-close" id="btnClosePopover" aria-label="Cerrar definición">✕</button>
+    </div>
+    <h3 class="popover-title" id="popoverTitle"></h3>
+    <p class="popover-body" id="popoverBody"></p>
+    <p class="popover-meta" id="popoverMeta"></p>
+  </div>
+
+  <!-- Scripts modulares sin dependencias de bundler (100% compatible con GitHub Pages) -->
+  <script src="js/protozoarios_data.js" defer></script>
+  <script src="js/helmintos_data.js" defer></script>
+  <script src="js/laboratorio_data.js" defer></script>
+  <script src="js/tecnicas_data.js" defer></script>
+  <script src="js/simulador_data.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/renderers.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
